@@ -2,7 +2,11 @@
 
 # Getting started
 
-It is very straightforward to get start with hasura-auto-tracker. All you need is a database and hasura already setup.
+It is very straightforward to get started with hasura-auto-tracker. All you need is a database and hasura already setup.
+
+This quick start guide will give you a complete end to end walkthrough of setting up a database complete with test data, connecting with hasura and running hasura-auto-tracker.
+
+This walkthrough comprises the following steps:
 
 * Pull the repo to your local machine
 * Locate the init_db.sql file and copy the contents to your clipboard
@@ -20,7 +24,7 @@ Go to your command line and ensure you are in the local folder where you have pu
 
 `yarn start`
 
-This will load server.js, which in turn loads the configuration and executes the hasura-auto-tracker
+This will load run_hat.js, which in turn loads the configuration and executes the hasura-auto-tracker
 
 Once the process is compeleted, which is very quick, return to the DATA TAB in Hasura UI and refresh the page
 
