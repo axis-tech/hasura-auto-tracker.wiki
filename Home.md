@@ -1,4 +1,4 @@
-# Welcome to the hasura-auto-tracker wiki!
+# Welcome to the hasura-auto-tracker WIKI!
 
 # Getting started
 
