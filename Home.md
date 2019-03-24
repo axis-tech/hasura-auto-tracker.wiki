@@ -1,5 +1,7 @@
 # Welcome to the hasura-auto-tracker WIKI!
 
+You can view the release notes here: [RELEASE NOTES](https://github.com/axis-tech/hasura-auto-tracker/wiki/Release-Notes)
+
 # Getting started
 
 It is very straightforward to get started with hasura-auto-tracker. All you need is a database and hasura already setup.
