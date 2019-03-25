@@ -1,5 +1,11 @@
 # Release Notes
 
+## 2.0.1
+
+Users requested the ability to create standard views which can be tracked, i.e. the need for JSON values to be exposed in the view is not always a requirement. The columns node has been made optional to facilitate this use case.
+
+The relationships node in a view specification is also optional, as not all views with have relationships to other database entities.
+
 ## 2.0.0
 
 Major internal reworking of the configuration workflow to enable the CLI to execute tasks in isolation of each other, e.g. untrack tables as a separate operation from tracking tables, views and relationships.
