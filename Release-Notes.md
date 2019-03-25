@@ -1,5 +1,11 @@
 # Release Notes
 
+## 2.0.0
+
+Major internal reworking of the configuration workflow to enable the CLI to execute tasks in isolation of each other, e.g. untrack tables as a separate operation from tracking tables, views and relationships.
+
+Dropped internal use of async methods.
+
 ## 1.6.5
 
 Key achievements:
