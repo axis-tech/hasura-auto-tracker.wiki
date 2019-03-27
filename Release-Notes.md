@@ -1,5 +1,13 @@
 # Release Notes
 
+## 2.1
+
+In this release we have provided an example of using the custom relationship names and suggest using the two example functions provided in run_hat.js (refer example code). The functions attempt to create a succinct name for each array or object relationship. The methodology used is straight-forward and referring to the code will be easier than a verbous explanation here.
+
+We have implemented the Hasura admin secret to use secure connections during the auto-configuration process.
+
+This release also introduces a check to ensure the target schema exists, which is useful in the continuous integration process to ensure database setup has been completed.
+
 ## 2.0.1
 
 Users requested the ability to create standard views which can be tracked, i.e. the need for JSON values to be exposed in the view is not always a requirement. The columns node has been made optional to facilitate this use case.
