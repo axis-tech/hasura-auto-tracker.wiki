@@ -66,6 +66,9 @@ Refer to `index.js` and note the following where, if no functions are provided i
 
 * Restructuring of the code is underway, but at the moment the focus is on minimizing dependencies and avoid sprawling code spread across too many files. Consideration is being given as to how to best refactor the current code base to improve maintainability.
 
+### Sample Database
+The sample database, which can be created using SQL execution in the Hasura UI, has been extended to include a device type to demonstrate compact relationship naming, and to make the data slightly richer for example use. 
+
 ## 2.1
 
 In this release we have provided an example of using the custom relationship names and suggest using the two example functions provided in run_hat.js (refer example code). The functions attempt to create a succinct name for each array or object relationship. The methodology used is straight-forward and referring to the code will be easier than a verbous explanation here.
