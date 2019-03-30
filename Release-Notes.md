@@ -1,5 +1,71 @@
 # Release Notes
 
+## 2.2
+
+### Function tracking
+In this release we have introduced tracking/untracking of custom functions.
+The default behavior is to track all functions in the target schema. The configuration can comprise a key which will enable filtering of the functions to track in case a common naming method is applied to the functions that are required to be tracked.
+
+`functionAndClause` - This can be used by setting the value to `AND functions.routine_name...`
+The AND clause is appended to the SQL used to retrieve a list of functions from the information_schema.
+
+**Refer to the Hasura documentation on function tracking. Errors are raised if tracking is attempt on any function not returning a 'COMPOSITE' type.**
+
+### Relationship naming
+In the latest release of Hasura we noted improvements to relationship names. We have advanced relationship naming options
+which it is possibly better to refer to the source code to understand.
+
+A simple example is:
+
+    if (!config.operations) {
+        config.operations = {};
+        config.operations.untrack = true;
+        config.operations.trackTables = true;
+        config.operations.trackRelationships = true;
+        config.operations.trackFunctions = true;
+    }
+
+    const hat = new HasuraAutoTracker();
+    hat.UseCompactRelationshipNaming(config);
+
+In this example the `UseCompactRelationshipNaming`method injects functions into the configuration which are used to provide relationship names. CompactRelationNaming converts foreign_key_name to foreignKeyName style and renames customers to customer.
+
+With the example database included in the source, it is possible to build queries with notation like:
+    {
+      hasura_test_customers {
+        customerName: name
+        devices {
+          deviceName: name
+        }
+      }
+    }
+
+Here `devices` is used rather than `customer_devices` or `devicesBycustomer` etc.
+
+This behavior can be completely overridden by injecting function names into the configuration:
+
+Default naming can be applied as follows:
+
+    const hat = new HasuraAutoTracker();
+    hat.UseDefaultRelationshipNaming(config);
+
+Defaultnaming is applied in the absence of any functions being provided in the config. 
+
+Refer to `index.js` and note the following where, if no functions are provided in the config, the default naming functions are applied.
+
+      if (!config.getArrayRelationshipName) {
+            config.getArrayRelationshipName = this.defaultArrayRelationshipName;
+       }
+
+      if (!config.getObjectRelationshipName) {
+           config.getObjectRelationshipName = this.defaultObjectRelationshipName;
+      }
+
+### Minor changes 
+* Improvements to log output formatting have been made to ease readability of trace information
+
+* Restructuring of the code is underway, but at the moment the focus is on minimizing dependencies and avoid sprawling code spread across too many files. Consideration is being given as to how to best refactor the current code base to improve maintainability.
+
 ## 2.1
 
 In this release we have provided an example of using the custom relationship names and suggest using the two example functions provided in run_hat.js (refer example code). The functions attempt to create a succinct name for each array or object relationship. The methodology used is straight-forward and referring to the code will be easier than a verbous explanation here.
