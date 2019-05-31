@@ -1,5 +1,11 @@
 # Release Notes
 
+## 2.3
+
+### Upgraded axios version due to vulnerability
+
+### Added docker-compose to create test database with Postgres and Hasura containers
+
 ## 2.2
 
 ### Function tracking
